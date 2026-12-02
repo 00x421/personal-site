@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import { preload } from 'react-dom';
 import './globals.css';
-import { SiteSearch } from '@/components/site/site-search';
 import { BackToTop } from '@/components/site/back-to-top';
-import { PrintTheme } from '@/components/site/print-theme';
+import { DeferredChrome } from '@/components/site/deferred-chrome';
 import { criticalFontSlices } from '@/lib/font-slices.generated';
 import { siteDescription, siteIdentity, siteTitle } from '@/lib/site-content';
 export const metadata: Metadata = {
@@ -89,9 +88,8 @@ export default function RootLayout({
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {children}
-        <SiteSearch />
         <BackToTop />
-        <PrintTheme />
+        <DeferredChrome />
         {/* 备案信息，两条。
             ICP（工信部）在前、公安在后——这与多数中文站点的惯例一致，
             也是办理顺序（先 ICP 才能办公安联网备案）。
@@ -118,7 +116,14 @@ export default function RootLayout({
                 不走 next/image：官方备案徽标是要照原样使用的 1.4 KB 静态 PNG，
                 由 nginx 直服，过一遍优化管线没有收益。 */}
             {/* oxlint-disable-next-line next/no-img-element -- 官方备案徽标，原样使用。 */}
-            <img src="/beian-gongan.png" alt="" width="18" height="20" />
+            <img
+              src="/beian-gongan.png"
+              alt=""
+              width="18"
+              height="20"
+              loading="lazy"
+              decoding="async"
+            />
             粤公网安备44180202001182号
           </a>
         </div>
