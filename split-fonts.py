@@ -258,8 +258,15 @@ print(f"已写入 {CSS_FILE}：{len(css)} 条 @font-face 规则")
 # preload 警告，见该文件的注释）。所以字体 preload 必须由 layout 手写 HTML 标签。
 # 文件名带内容哈希，只能由本脚本产出，不能硬编码在 layout 里。
 GEN_FILE = os.path.join("lib", "font-slices.generated.ts")
+# 700 不进首屏 preload：它只服务 .brand 这一个字标（XWSX 四个字母 + 一个中点），
+# 而字标已改用 500（见 globals.css 里 .brand 的注释）。为一个字标预取一整个
+# 字重 21.4 KB 不划算。700 的分片照常生成——文章页的 th、结尾链接还要用它，
+# 只是不该占首屏带宽。
+CRITICAL_SKIP = {"700"}
 critical = []
 for weight in WEIGHTS:
+    if weight in CRITICAL_SKIP:
+        continue
     hit = next((k for k in total if f"-{weight}-s0." in k), None)
     if hit:
         critical.append((weight, f"/fonts/slices/{hit}"))

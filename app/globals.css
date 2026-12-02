@@ -481,7 +481,13 @@ button:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 .brand {
-  font: 700 27px/1 var(--font-serif);
+  /*
+   * 500 而不是 700：700 的 Noto Serif SC 首屏分片只服务这一个字标
+   * （XWSX 四个大写字母 + 一个中点），却要 21.4 KB —— 为四个字母下载一整个字重。
+   * 换成 Medium 后 700 字重在首页完全不必请求，字标粗细仍在「比正文重」的位置。
+   * 若哪天真要更重的字标，记得把 700 的首屏分片加回 criticalFontSlices。
+   */
+  font: 500 27px/1 var(--font-serif);
   /* 字标是纯拉丁的 XWSX，保留强收紧（CJK 标题一律用 --tracking-cjk-*） */
   letter-spacing: -2px;
 }
