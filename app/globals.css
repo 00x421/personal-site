@@ -482,12 +482,12 @@ button:focus-visible {
 }
 .brand {
   /*
-   * 500 而不是 700：700 的 Noto Serif SC 首屏分片只服务这一个字标
-   * （XWSX 四个大写字母 + 一个中点），却要 21.4 KB —— 为四个字母下载一整个字重。
-   * 换成 Medium 后 700 字重在首页完全不必请求，字标粗细仍在「比正文重」的位置。
-   * 若哪天真要更重的字标，记得把 700 的首屏分片加回 criticalFontSlices。
+   * 保持 700。字标是纯拉丁的 XWSX，--font-serif 的第一位是 Georgia，
+   * 所以这 700 落在 Georgia Bold 上，Noto Serif SC 的 700 分片并不参与渲染——
+   * 它此前之所以占用首屏 21.4 KB，纯粹是因为被 <link rel=preload> 强制下载。
+   * 那条 preload 已移除（见 lib/font-slices.generated.ts），字重不必动。
    */
-  font: 500 27px/1 var(--font-serif);
+  font: 700 27px/1 var(--font-serif);
   /* 字标是纯拉丁的 XWSX，保留强收紧（CJK 标题一律用 --tracking-cjk-*） */
   letter-spacing: -2px;
 }
